@@ -1,6 +1,3 @@
 # zshrcから読み込まれるオフィス用設定
 
 vim:set ft=zsh:
-
-# for mysql
-export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
