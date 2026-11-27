@@ -180,3 +180,8 @@ export DARWIN_HOST=$(hostname -s)
 
 # homebrew
 eval $(/opt/homebrew/bin/brew shellenv)
+export PATH="$HOME/.local/bin:$PATH"
+
+# ターミナルのエディタをemacsに変更する
+export EDITOR="emacs -nw -q"
+export VISUAL="emacs -nw -q"
