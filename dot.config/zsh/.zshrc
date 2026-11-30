@@ -72,6 +72,8 @@ function _update_vcs_info_msg() {
     RPROMPT="${vcs_info_msg_0_}"
 }
 add-zsh-hook precmd _update_vcs_info_msg
+# コマンド実行後は右プロンプトを消す（コピー時に混ざらないように）
+setopt transient_rprompt
 
 
 ########################################
