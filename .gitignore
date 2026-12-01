@@ -2,3 +2,5 @@
 composer
 direnv
 github-copilot
+*.rayconfig
+dot.config/raycast/extensions/
