@@ -158,12 +158,21 @@
 
 (use-package idea-darkula-theme
   :config
-  (load-theme 'idea-darkula t))
+  (load-theme 'idea-darkula t)
+  ;; テーマのリンク色 #287BDE は暗い背景で読みにくいので明るくする
+  (set-face-attribute 'link nil :foreground "#6CB6FF")
+  (set-face-attribute 'link-visited nil :foreground "#B39DFF"))
 
 (use-package solarized-theme
   :disabled t
   :config
   (load-theme 'solarized-dark t))
+
+;; 日本語:英数字 = 2:1 の幅で揃うフォント（org の表がずれないように）
+(when (display-graphic-p)
+  (set-face-attribute 'default nil :family "UDEV Gothic" :height 140)
+  (dolist (charset '(japanese-jisx0208 japanese-jisx0212 katakana-jisx0201 han kana cjk-misc))
+    (set-fontset-font t charset (font-spec :family "UDEV Gothic"))))
 
 (use-package visual-regexp-steroids
   :custom
@@ -381,13 +390,39 @@
  ;; If there is more than one, they won't work right.
  )
 
+(defun my-open-org-notes ()
+  "~/org/notes.org を開く。"
+  (interactive)
+  (find-file (expand-file-name "notes.org" "~/org")))
+
+(defun my-open-org-inbox ()
+  "~/org/inbox.org を開く。"
+  (interactive)
+  (find-file (expand-file-name "inbox.org" "~/org")))
+
 (use-package org
-  :bind (:map org-mode-map
-              ("M-f" . org-metaright)
-              ("M-b" . org-metaleft)
-              ("M-n" . org-metadown)
-              ("M-p" . org-metaup)
-              ))
+  :bind (("C-c c" . org-capture)
+         ("C-c a" . org-agenda)
+         ("C-c n" . my-open-org-notes)
+         ("C-c i" . my-open-org-inbox)
+         :map org-mode-map
+         ("M-f" . org-metaright)
+         ("M-b" . org-metaleft)
+         ("M-n" . org-metadown)
+         ("M-p" . org-metaup))
+  :custom
+  (org-directory "~/org")
+  (org-default-notes-file "~/org/inbox.org")
+  (org-agenda-files '("~/org"))
+  (org-refile-targets '((org-agenda-files :maxlevel . 3)))
+  (org-refile-use-outline-path 'file)
+  (org-outline-path-complete-in-steps nil) ; vertico/orderless で絞り込む
+  (org-startup-folded 'content)
+  (org-capture-templates
+   '(("n" "Note" entry (file "~/org/inbox.org")
+      "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n%i\n%a")
+     ("t" "TODO" entry (file "~/org/inbox.org")
+      "* TODO %?\n%U\n%a"))))
 
 (defun my-buffer-matches-file-p ()
   "現在のバッファ内容が、参照中のファイルと同じなら non-nil を返す。"
