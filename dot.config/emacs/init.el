@@ -87,6 +87,18 @@
     (setq mac-option-modifier nil
           mac-command-modifier 'meta)))
 
+;; 日本語入力中でも C-x / C-c / M-x などのプレフィックスキーを押したら
+;; 自動で英数入力に切り替え、コマンド終了後に元の入力モードへ戻す。
+;; NS版Emacsでは入力ソースの切り替えに外部コマンド macism を使う。
+(use-package sis
+  :if (display-graphic-p)
+  :config
+  ;; 英数側 / 日本語側の入力ソースID（Google日本語入力）
+  (sis-ism-lazyman-config
+   "com.google.inputmethod.Japanese.Roman"
+   "com.google.inputmethod.Japanese.base")
+  (sis-global-respect-mode t))
+
 ;;;; Editing and navigation
 
 (global-set-key (kbd "M-[") #'switch-to-prev-buffer)
