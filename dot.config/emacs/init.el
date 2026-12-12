@@ -76,16 +76,22 @@
 
 (setq interprogram-cut-function #'paste-to-osx
       interprogram-paste-function #'copy-from-osx
-      mac-command-modifier 'meta)
+      ;; 左⌘ = super: Raycast のスニペット貼り付けなど、他アプリが送る ⌘V は
+      ;; 左⌘扱いで届くため、s-v (yank) として受けて貼り付けにする。
+      ;; 右⌘ = Meta: ⌘X → M-x などの Meta 操作は右⌘で行う。
+      mac-command-modifier 'super
+      mac-right-command-modifier 'meta)
 
 (defun mac-switch-meta ()
   "Switch Meta between Option and Command."
   (interactive)
   (if (eq mac-option-modifier nil)
       (setq mac-option-modifier 'meta
-            mac-command-modifier 'hyper)
+            mac-command-modifier 'hyper
+            mac-right-command-modifier 'left)
     (setq mac-option-modifier nil
-          mac-command-modifier 'meta)))
+          mac-command-modifier 'super
+          mac-right-command-modifier 'meta)))
 
 ;; 日本語入力中でも C-x / C-c / M-x などのプレフィックスキーを押したら
 ;; 自動で英数入力に切り替え、コマンド終了後に元の入力モードへ戻す。
