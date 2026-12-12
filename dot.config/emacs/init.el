@@ -93,9 +93,9 @@
 (use-package sis
   :if (display-graphic-p)
   :config
-  ;; 英数側 / 日本語側の入力ソースID（Google日本語入力）
+  ;; 英数側（macOS標準のABC）/ 日本語側（Google日本語入力）の入力ソースID
   (sis-ism-lazyman-config
-   "com.google.inputmethod.Japanese.Roman"
+   "com.apple.keylayout.ABC"
    "com.google.inputmethod.Japanese.base")
   (sis-global-respect-mode t))
 
